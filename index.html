@@ -30,11 +30,7 @@
 
 <section class="portada">
   <div class="portada-txt">
-    <div class="logo-grande" role="img" aria-label="PSV, Protocolo Seguridad y Vanguardia">
-      <img src="img/escudo-t.png" alt="" width="180" height="224">
-      <span class="logo-psv">PSV</span>
-      <span class="logo-lema">Protocolo Seguridad y Vanguardia</span>
-    </div>
+    <img class="logo-grande" src="img/logo-psv.png" alt="PSV, Protocolo Seguridad y Vanguardia" width="530" height="382">
     <p class="sobre">Seguridad privada · Costa Rica</p>
     <h1>Rigor protocolar, protección física e innovación digital.</h1>
     <p class="intro">Oficiales capacitados, monitoreo electrónico, custodia de valores y ciberseguridad, coordinados por un mismo equipo.</p>
@@ -153,7 +149,7 @@
       </div>
     </div>
     <div>
-      <form class="form" action="https://formsubmit.co/unete@psvcr.com" method="POST">
+      <form class="form" action="https://formsubmit.co/unete@psvcr.com" method="POST" enctype="multipart/form-data">
         <h3 class="form-tit">Envíenos sus datos</h3>
         <input type="hidden" name="_subject" value="Nueva solicitud de empleo – sitio PSV">
         <input type="hidden" name="_template" value="table">
@@ -176,6 +172,8 @@
           </select>
         </label>
         <label>Cuéntenos de su experiencia<textarea name="Experiencia" rows="4"></textarea></label>
+        <label>Currículum (PDF o Word, máx. 5 MB)<input class="archivo" type="file" name="attachment" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+        <p class="error-archivo" hidden>El archivo pesa más de 5 MB. Por favor adjunte uno más liviano.</p>
         <button class="btn" type="submit">Enviar solicitud</button>
         <p class="form-pie">Llega a <a href="mailto:unete@psvcr.com">unete@psvcr.com</a></p>
       </form>
@@ -237,6 +235,14 @@
   document.querySelectorAll('.next').forEach(function (i) { i.value = base + '?enviado=1'; });
   if (location.search.indexOf('enviado=1') > -1) document.getElementById('gracias').hidden = false;
   document.getElementById('anio').textContent = new Date().getFullYear();
+  var cv = document.querySelector('.archivo'), cvErr = document.querySelector('.error-archivo');
+  function cvValido() {
+    var grande = cv.files[0] && cv.files[0].size > 5 * 1024 * 1024;
+    cvErr.hidden = !grande;
+    return !grande;
+  }
+  cv.addEventListener('change', cvValido);
+  cv.form.addEventListener('submit', function (e) { if (!cvValido()) e.preventDefault(); });
 </script>
 </body>
 </html>
