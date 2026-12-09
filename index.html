@@ -153,6 +153,7 @@
         <h3 class="form-tit">Envíenos sus datos</h3>
         <input type="hidden" name="_subject" value="Nueva solicitud de empleo – sitio PSV">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" class="next" value="">
         <input type="text" name="_honey" class="oculto" tabindex="-1" autocomplete="off">
         <label>Nombre completo<input name="Nombre" required></label>
@@ -172,7 +173,7 @@
           </select>
         </label>
         <label>Cuéntenos de su experiencia<textarea name="Experiencia" rows="4"></textarea></label>
-        <label>Currículum (PDF o Word, máx. 5 MB)<input class="archivo" type="file" name="attachment" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+        <label>Currículum (PDF, Word o foto, máx. 5 MB)<input class="archivo" type="file" name="attachment" accept=".pdf,.doc,.docx,image/*"></label>
         <p class="error-archivo" hidden>El archivo pesa más de 5 MB. Por favor adjunte uno más liviano.</p>
         <button class="btn" type="submit">Enviar solicitud</button>
         <p class="form-pie">Llega a <a href="mailto:unete@psvcr.com">unete@psvcr.com</a></p>
@@ -195,6 +196,7 @@
     <form class="form" action="https://formsubmit.co/operaciones@psvcr.com" method="POST">
       <input type="hidden" name="_subject" value="Nueva consulta – sitio PSV">
       <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" class="next" value="">
       <input type="text" name="_honey" class="oculto" tabindex="-1" autocomplete="off">
       <div class="fila">
